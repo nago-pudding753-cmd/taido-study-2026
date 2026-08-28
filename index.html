@@ -121,6 +121,7 @@
       <p class="home-lead">問題を選んで、一問ずつ確認しましょう。</p>
       <div class="course-grid">
         <button class="course-button" type="button" data-course="56"><strong>5・6級</strong><span>基礎問題 10問</span></button>
+        <button class="course-button" type="button" data-course="45"><strong>6→4・5級</strong><span>中級問題 10問</span></button>
         <button class="course-button" type="button" data-course="34"><strong>3・4級</strong><span>応用問題 10問</span></button>
         <button class="course-button" type="button" data-course="12"><strong>1・2級</strong><span>上級問題 10問</span></button>
         <button class="course-button" type="button" data-course="shodan"><strong>初段</strong><span>上級問題 10問</span></button>
@@ -162,6 +163,19 @@
       { prompt: "基本技を鍛錬する場合に、＜左左上目頭体技気＞という基本の注意点があるが、それぞれ何との関連を注意しているか。", answers: ["左手と右手", "左足と右足", "上体と下体", "目と体角度", "頭と体角度", "体と技", "技と気合", "気合と心"] },
       { prompt: "躰道の法形は＜体の法形＞、＜陰の法形＞、＜制の法形＞、＜玄の法形＞、＜命の法形＞の五種に大別できるが、全法形を種別ごとにかけ。", long: true, answers: ["＜体の法形＞＝旋体の法形、運体の法形、変体の法形、捻体の法形、転体の法形　＜陰の法形＞＝旋陰の法形、運陰の法形、変陰の法形、捻陰の法形、転陰の法形　＜制の法形＞＝天制の法形、地制の法形、仁制の法形　＜玄の法形＞＝陽玄の法形、陰玄の法形　＜命の法形＞＝勢命の法形、活命の法形、延命の法形"] },
       { prompt: "生物体をエネルギーという立場から見た、オストヴァルト博士の学説によると、(1)生物体は生命を保持するために、不断のエネルギー活動をする。(2)生物体は定常的な形態を保持するために、エネルギーの変転をしているとしている。躰道の＜動功＞と＜制御＞を原理化する場合に、生物体のエネルギーの＜活動＞と＜変転＞を以下に定義づけるか。", labels: ["動功は、", "制御は、"], answers: ["躰道における実技の展開、即ち動功は経絡エネルギーの内的な活動である。", "躰道における人間の行動、即ち制御は経絡エネルギーの外的な変転である。"] }
+    ];
+
+    const questions45 = [
+      { prompt: "躰道の指導理念は、実技で効果を求める方法と、社会で行為を実践する方法のなかから生まれた。その方法は如何なる順序を経て行なわれるべきか。", long: true, answers: ["実技は、運足・操体・制法・極技・原態の順序で、行為は、思考・判断・方法・結果・反省の順序で行う。"] },
+      { prompt: "実技展開の場合は、＜二の足＞の用法が大へん重視されている。その用途はどこにあるか、三つあげよ。", answers: ["間合をとる", "方向を決める", "速度を加える"] },
+      { prompt: "躰道では外功と内功の一体化を考えて基本技が構成されている。外功と内功とはどういうことか。", long: true, answers: ["外功とは、実技として外へ現われる技で威力面の効果。内功とは、体機能や臓器が運動によって発達する効果。"] },
+      { prompt: "実技展開は攻防両体がつねに一致していなければならない。その面から＜添え手＞はなぜ必要か。", long: true, answers: ["添え手は、攻防のときに隙を防ぎ、誘導に使用することがでるので重要な役割を果す。"] },
+      { prompt: "動功五戒のなかに、旋技を行う場合の＜楕円降下＞という言葉がある。どんなことを注意しているか。", long: true, answers: ["旋技で独楽状に体を回すとき、同位置で回るのではなく、前進後退しながら身を低くしていくことを注意している。"] },
+      { prompt: "躰道では、実技を展開するときに守らなければならない前提条件がある。その条件とは何か。", long: true, answers: ["自己いわゆる目標を処置することが前提条件。つまり旋状、運状、変状、捻状、転状などの運動をし、防御の態勢を整えて攻撃をするとの前提状件。"] },
+      { prompt: "躰道の物理像、生理像、心理像、情緒像をつくる場合に如何なる訓練法が考えられているか。", labels: ["物理像は", "生理像は", "心理像は", "情緒像は"], answers: ["条件反応に基づく訓練法。", "運動生理に基づく訓練法。", "意志体験に基づく訓練法。", "運動知覚に基づく訓練法。"] },
+      { prompt: "実技の展開方法は運動空間の次元によって制限される。躰道で動くには何次元の運動空間を必要とするか。", long: true, answers: ["三次元の運動空間"] },
+      { prompt: "実技が力本位にならないようにするには如何なる点に注意して訓練するか。", long: true, answers: ["実技が直線的、方便的、感情的にならぬように、学究的、多角的、理性的な態度で訓練する。"] },
+      { prompt: "武道の攻防時における行動法則と、躰道の＜体・陰＞、＜制＞、＜玄＞の法形とはどんな関係にあるか。", labels: ["体・陰の法形は", "制の法形は", "玄の法形は"], answers: ["＜対の先＞を主体にできている。", "＜後の先＞を主体にできている。", "＜先の先＞を主体にできている。"] }
     ];
 
     const questions12 = [
@@ -267,8 +281,8 @@
         questions = questionsShodan;
         courseName = "初段";
       } else {
-        questions = button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
-        courseName = button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
+        questions = button.dataset.course === "45" ? questions45 : button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
+        courseName = button.dataset.course === "45" ? "6→4・5級" : button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
       }
       start("normal");
     }));
