@@ -121,7 +121,7 @@
       <p class="home-lead">問題を選んで、一問ずつ確認しましょう。</p>
       <div class="course-grid">
         <button class="course-button" type="button" data-course="56"><strong>5・6級</strong><span>基礎問題 10問</span></button>
-        <button class="course-button" type="button" data-course="45"><strong>6→4・5級</strong><span>中級問題 10問</span></button>
+        <button class="course-button" type="button" data-course="45"><strong>6→4.5級</strong><span>中級問題 10問</span></button>
         <button class="course-button" type="button" data-course="34"><strong>3・4級</strong><span>応用問題 10問</span></button>
         <button class="course-button" type="button" data-course="12"><strong>1・2級</strong><span>上級問題 10問</span></button>
         <button class="course-button" type="button" data-course="shodan"><strong>初段</strong><span>上級問題 10問</span></button>
@@ -282,7 +282,7 @@
         courseName = "初段";
       } else {
         questions = button.dataset.course === "45" ? questions45 : button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
-        courseName = button.dataset.course === "45" ? "6→4・5級" : button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
+        courseName = button.dataset.course === "45" ? "6→4.5級" : button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
       }
       start("normal");
     }));
