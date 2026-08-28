@@ -81,6 +81,15 @@
     .mistakes li strong { display: block; color: var(--wrong); }
     .empty { color: var(--accent-dark); font-weight: 700; }
     .hidden { display: none !important; }
+    .home { text-align: center; }
+    .home h2 { margin: 0 0 8px; font-size: 1.65rem; }
+    .home-lead { margin: 0 auto 28px; color: var(--muted); }
+    .course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 620px; margin: 0 auto; }
+    .course-button { min-height: 145px; border: 1px solid var(--line); border-radius: 12px; padding: 24px 18px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 6px 18px rgba(27, 56, 57, .06); transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .course-button:hover, .course-button:focus-visible { border-color: var(--accent); box-shadow: 0 10px 24px rgba(13, 118, 111, .14); transform: translateY(-2px); outline: none; }
+    .course-button strong { display: block; color: var(--accent-dark); font-size: 1.35rem; }
+    .course-button span { display: block; margin-top: 5px; color: var(--muted); font-size: .85rem; }
+    .back-home { margin-right: auto; }
     @media (max-width: 560px) {
       .shell { width: min(100% - 20px, 850px); padding-top: 43px; }
       header { display: block; }
@@ -92,6 +101,7 @@
       .comparison { grid-template-columns: 1fr; }
       .actions { flex-direction: column; }
       .actions button { width: 100%; }
+      .course-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -106,7 +116,16 @@
       <div id="status" class="status">通常モード</div>
     </header>
 
-    <section id="quiz-panel" class="panel">
+    <section id="home-panel" class="panel home">
+      <h2>学習する級を選択</h2>
+      <p class="home-lead">問題を選んで、一問ずつ確認しましょう。</p>
+      <div class="course-grid">
+        <button class="course-button" type="button" data-course="56"><strong>5・6級</strong><span>基礎問題 10問</span></button>
+        <button class="course-button" type="button" data-course="34"><strong>3・4級</strong><span>応用問題 10問</span></button>
+      </div>
+    </section>
+
+    <section id="quiz-panel" class="panel hidden">
       <nav class="mode-switch" aria-label="出題モード">
         <button id="normal-mode" class="active" type="button">通常モード</button>
         <button id="review-mode" type="button">復習モード</button>
@@ -117,7 +136,7 @@
   </main>
 
   <script>
-    const questions = [
+    const questions56 = [
       { prompt: "武道の公理を説明するには、武道の構成になくてはならない三つの要素が必要である。その要素とはなにか。", answers: ["体気", "動功", "制御"] },
       { prompt: "躰道の実技は、体を操作する五つの基本的な運動からできている。それらから生まれる基本的な五つの実技とは何か", answers: ["旋技", "運技", "変技", "捻技", "転技"] },
       { prompt: "躰道五条訓の心・態・気・行・技の各条項はそれぞれ何を訓しているか簡単に説明せよ。", labels: ["心は、", "態は、", "気は、", "行は、", "技は、"], answers: ["惑わされてはならない。", "侮られてはならない。", "恐れ戦いてはならない。", "誤り行ってはならない。", "制されてはならない。"] },
@@ -130,7 +149,24 @@
       { prompt: "躰道で実技の効果を求める訓練上の方法と、社会で行為を実践する場合のてだてを順序にしたがって書け。", long: true, answers: ["訓練では、運足・操体・制法・極技・原態の順序で、行為では、思考・判断・方法・結果・反省の順序で行う。"] }
     ];
 
+    const questions34 = [
+      { prompt: "躰道とスポーツにおいて、酸素の運搬能力と運動の深能力を増進するにはどんな方法を用いるか。", long: true, answers: ["スポーツの場合は、サーキットトレーニングとウェイトトレーニング、躰道の場合は体気急報を用いる。"] },
+      { prompt: "躰道の<動功五戒>は、実技を行う場合のどんな点を戒めているか。", answers: ["実技の状態", "防御の要点", "動作の形態", "攻撃の方法", "攻撃の目標"] },
+      { prompt: "武道の実技が、力本位となる場合と技本位となる場合の過程を順に従って書け。", labels: ["力本位の場合、", "技本位の場合、"], answers: ["方便的、直線的、感情的、力量的な過程をとる。", "学究的、多角的、意志的、技価的な過程をとる。"] },
+      { prompt: "動功五戒の<三鼎共合>とは変技の攻撃方法だが、どのようなことを戒めているか。", long: true, answers: ["変技で攻撃するときは、軸脚となる足と体を倒して支える両手（または片手）とが正三角形を作るように体を安定させて行えとの戒め。"] },
+      { prompt: "＜躰道＞という語句にはどんな意味があるか。", long: true, answers: ["人間の精神的、肉体的な可能性を同時に高めるために、人倫の理法と実技の理法で鍛錬するとの意味がある。"] },
+      { prompt: "自己鍛錬に必要な問題として、身体の二重性を考えなければならないが、その二重性とは何か。", answers: ["他者性", "自己性"] },
+      { prompt: "躰道の構成に必要な体気・動功・制御に共通した根源要素とは何か。", long: true, answers: ["経絡エネルギー"] },
+      { prompt: "基本技を鍛錬する場合に、＜左左上目頭体技気＞という基本の注意点があるが、それぞれ何との関連を注意しているか。", answers: ["左手と右手", "左足と右足", "上体と下体", "目と体角度", "頭と体角度", "体と技", "技と気合", "気合と心"] },
+      { prompt: "躰道の法形は＜体の法形＞、＜陰の法形＞、＜制の法形＞、＜玄の法形＞、＜命の法形＞の五種に大別できるが、全法形を種別ごとにかけ。", long: true, answers: ["＜体の法形＞＝旋体の法形、運体の法形、変体の法形、捻体の法形、転体の法形　＜陰の法形＞＝旋陰の法形、運陰の法形、変陰の法形、捻陰の法形、転陰の法形　＜制の法形＞＝天制の法形、地制の法形、仁制の法形　＜玄の法形＞＝陽玄の法形、陰玄の法形　＜命の法形＞＝勢命の法形、活命の法形、延命の法形"] },
+      { prompt: "生物体をエネルギーという立場から見た、オストヴァルト博士の学説によると、(1)生物体は生命を保持するために、不断のエネルギー活動をする。(2)生物体は定常的な形態を保持するために、エネルギーの変転をしているとしている。躰道の＜動功＞と＜制御＞を原理化する場合に、生物体のエネルギーの＜活動＞と＜変転＞を以下に定義づけるか。", labels: ["動功は、", "制御は、"], answers: ["躰道における実技の展開、即ち動功は経絡エネルギーの内的な活動である。", "躰道における人間の行動、即ち制御は経絡エネルギーの外的な変転である。"] }
+    ];
+
+    let questions = questions56;
+    let courseName = "5・6級";
     const state = { mode: "normal", queue: questions.map((_, index) => index), position: 0, results: [] };
+    const homePanel = document.querySelector("#home-panel");
+    const quizPanel = document.querySelector("#quiz-panel");
     const quizView = document.querySelector("#quiz-view");
     const resultPanel = document.querySelector("#result-panel");
     const status = document.querySelector("#status");
@@ -145,7 +181,8 @@
       const question = questions[questionIndex];
       const inputs = question.answers.map((answer, index) => {
         const label = question.labels ? question.labels[index] : (question.long ? "回答" : `(${index + 1})`);
-        return `<div class="answer-row"><label class="answer-label${question.long ? " long" : ""}" for="answer-${index}">${label}</label><input id="answer-${index}" type="text" autocomplete="off" spellcheck="false" aria-label="${label}の回答"></div>`;
+        const field = question.long ? `<textarea id="answer-${index}" autocomplete="off" spellcheck="false" aria-label="${label}の回答"></textarea>` : `<input id="answer-${index}" type="text" autocomplete="off" spellcheck="false" aria-label="${label}の回答">`;
+        return `<div class="answer-row"><label class="answer-label${question.long ? " long" : ""}" for="answer-${index}">${label}</label>${field}</div>`;
       }).join("");
       quizView.innerHTML = `<article class="question-card"><div class="question-top"><span class="question-number">問${questionIndex + 1} / ${questions.length}</span><div class="progress" aria-label="進捗"><span style="width:${((state.position + 1) / state.queue.length) * 100}%"></span></div></div><p class="prompt">${question.prompt}</p><div class="answers">${inputs}</div><div id="feedback"></div><div class="actions"><button id="submit" class="primary" type="button">回答を送信</button></div></article>`;
       document.querySelector("#submit").addEventListener("click", submitAnswer);
@@ -162,7 +199,7 @@
       const submit = document.querySelector("#submit");
       feedback.className = `feedback ${correct ? "correct" : "wrong"}`;
       feedback.innerHTML = correct ? "<h3>⭕️ 正解</h3><p>完全一致です。</p>" : `<h3>✕ 不正解</h3><div class="comparison">${values.map((value, index) => `<div><strong>あなたの回答（${index + 1}）</strong><p>${escapeHtml(value) || "（未入力）"}</p></div><div><strong>模範解答（${index + 1}）</strong><p>${escapeHtml(question.answers[index])}</p></div>`).join("")}</div>`;
-      document.querySelectorAll("input").forEach(input => input.disabled = true);
+      document.querySelectorAll("input, textarea").forEach(input => input.disabled = true);
       submit.textContent = state.position + 1 === state.queue.length ? "結果を見る" : "次の問題へ";
       submit.onclick = advance;
     }
@@ -176,26 +213,38 @@
       const wrong = state.results.filter(result => !result.correct);
       const rate = Math.round((state.results.filter(result => result.correct).length / state.results.length) * 100);
       const list = wrong.length ? `<ul class="mistakes">${wrong.map(result => `<li><strong>問${result.questionIndex + 1}</strong>${questions[result.questionIndex].prompt}</li>`).join("")}</ul>` : "<p class=\"empty\">全問正解です。すばらしい記憶です。</p>";
-      resultPanel.innerHTML = `<h2>学習結果</h2><div class="score">${rate}<small>% 正答率</small></div><p>正解 ${state.results.filter(result => result.correct).length} / ${state.results.length} 問</p>${wrong.length ? "<h3>間違えた問題</h3>" : ""}${list}<div class="actions"><button id="restart" class="secondary" type="button">最初から解く</button>${wrong.length ? "<button id=\"review-wrong\" class=\"primary\" type=\"button\">間違えた問題だけをもう一度解く</button>" : ""}</div>`;
+      resultPanel.innerHTML = `<h2>${courseName} 学習結果</h2><div class="score">${rate}<small>% 正答率</small></div><p>正解 ${state.results.filter(result => result.correct).length} / ${state.results.length} 問</p>${wrong.length ? "<h3>間違えた問題</h3>" : ""}${list}<div class="actions"><button id="home" class="secondary back-home" type="button">級選択へ戻る</button><button id="restart" class="secondary" type="button">最初から解く</button>${wrong.length ? "<button id=\"review-wrong\" class=\"primary\" type=\"button\">間違えた問題だけをもう一度解く</button>" : ""}</div>`;
       resultPanel.classList.remove("hidden");
       document.querySelector("#restart").addEventListener("click", () => start("normal"));
+      document.querySelector("#home").addEventListener("click", showHome);
       if (wrong.length) document.querySelector("#review-wrong").addEventListener("click", () => start("review", wrong.map(result => result.questionIndex)));
     }
 
     function start(mode, queue = questions.map((_, index) => index)) {
       state.mode = mode; state.queue = queue; state.position = 0; state.results = [];
+      homePanel.classList.add("hidden"); quizPanel.classList.remove("hidden");
       document.querySelector("#normal-mode").classList.toggle("active", mode === "normal");
       document.querySelector("#review-mode").classList.toggle("active", mode === "review");
-      status.textContent = mode === "review" ? `復習モード（${queue.length}問）` : "通常モード";
+      status.textContent = mode === "review" ? `${courseName}・復習モード（${queue.length}問）` : `${courseName}・通常モード`;
       renderQuestion();
     }
 
+    function showHome() {
+      homePanel.classList.remove("hidden"); quizPanel.classList.add("hidden"); resultPanel.classList.add("hidden");
+      status.textContent = "級を選択してください";
+    }
+
+    document.querySelectorAll("[data-course]").forEach(button => button.addEventListener("click", () => {
+      questions = button.dataset.course === "34" ? questions34 : questions56;
+      courseName = button.dataset.course === "34" ? "3・4級" : "5・6級";
+      start("normal");
+    }));
     document.querySelector("#normal-mode").addEventListener("click", () => start("normal"));
     document.querySelector("#review-mode").addEventListener("click", () => {
       const wrong = state.results.filter(result => !result.correct).map(result => result.questionIndex);
       if (wrong.length) start("review", wrong); else alert("復習する間違いがまだありません。まず通常モードに挑戦してください。");
     });
-    start("normal");
+    showHome();
   </script>
 </body>
 </html>
