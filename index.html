@@ -123,7 +123,7 @@
         <button class="course-button" type="button" data-course="56"><strong>5・6級</strong><span>基礎問題 10問</span></button>
         <button class="course-button" type="button" data-course="34"><strong>3・4級</strong><span>応用問題 10問</span></button>
         <button class="course-button" type="button" data-course="12"><strong>1・2級</strong><span>上級問題 10問</span></button>
-        <button class="course-button" type="button" data-course="shodan"><strong>初段</strong><span>問題準備中</span></button>
+        <button class="course-button" type="button" data-course="shodan"><strong>初段</strong><span>上級問題 10問</span></button>
       </div>
     </section>
 
@@ -175,6 +175,19 @@
       { prompt: "捻技の動功に必要な内弦を何というか。", long: true, answers: ["腰内弦"] },
       { prompt: "スポーツでは脚の可動能力を増進するモーガン、トムソン両氏のトレーニング方式によるが、躰道ではいかなる方式で行われるか。", long: true, answers: ["骨格筋の経穴を起点に可動性を増進する。"] },
       { prompt: "躰道とスポーツトレーニングにおける酸素の運搬能力、運動の負荷能力、集中力の養成、スタミナの養成法の相違点はどこにあるか。", long: true, answers: ["スポーツでは個々別々に実施されているが、躰道では四者一体にしかも経穴を起点として行われる。"] }
+    ];
+
+    const questionsShodan = [
+      { prompt: "動功五戒のなかに、転技を行う場合の＜三局同節＞という言葉がある。どんなことを戒めているか。", long: true, answers: ["転技で攻撃するときは、首・腰・膝の三つの関節を同時に曲げてなめらかに素早く回転しながら行えとの戒め。"] },
+      { prompt: "躰道を構成する(1)思想(2)性格(3)原理(4)理念(5)競技(6)鍛錬(7)技法(8)法形などはそれぞれいかなる目的に利用されているか。", answers: ["肉体と精神の統一のために。", "創造能力を育成するために。", "人生哲理を追及するために。", "社会体制を高揚するために。", "相互共栄を実践するために。", "実践能力を養成するために。", "行動法則を体認するために。", "表現芸術を昇華するために。"] },
+      { prompt: "躰道で通常いわれている＜間合い＞には三つある。その名称を書きなさい。", answers: ["相応間合", "誘導間合", "限度間合"] },
+      { prompt: "躰道が、なぜ三次元の運動空間で実技を展開するか。社会環境との関連から簡単に説明せよ。", long: true, answers: ["社会環境の変化にともなう都市構造の三次元化、個人環境の変化にともなう生活空間の三次元化、職業環境の変化にともなう技術分野の三次元化、創造環境の変化にともなう構造設計の三次元化などに即応できる肉体や精神の活動を高めるために。"] },
+      { prompt: "動向に用いられている＜内弦＞はいくつあるか、その名称を書きなさい。", answers: ["膝内弦", "腰内弦", "腹内弦", "肘内弦", "甲内弦"] },
+      { prompt: "躰道の物理像、生理像、心理像、情緒像を訓練するにはいかなる方法が用いられているか。", labels: ["物理像には", "生理像には", "心理像には", "情緒像には"], answers: ["条件反応。", "運動生理。", "意志体験。", "運動知覚。"] },
+      { prompt: "躰道の身体行動と心的行動を訓練するにはいかなる方法が用いられているか。", labels: ["身体行動には", "心的行動には"], answers: ["物理像と生理像。", "心理像と情緒像。"] },
+      { prompt: "人格像を形成する場合の三つの基本行動とはなにか。", answers: ["身体行動", "心的行動", "実技行動"] },
+      { prompt: "筋肉断面の単位面積当たりの筋力は一平方センチメートル当りいくらか。", long: true, answers: ["約5Kg"] },
+      { prompt: "平安時代の解剖書に「膻中、宗気の従うところあり」とあり、これを実技に転用していたが、念流と躰道ではどのような構えに応用したか。", labels: ["念流では", "躰道では"], answers: ["「合掌の構え」", "「帆立の構え」"] }
     ];
 
     let questions = questions56;
@@ -251,11 +264,12 @@
 
     document.querySelectorAll("[data-course]").forEach(button => button.addEventListener("click", () => {
       if (button.dataset.course === "shodan") {
-        alert("初段の問題データを追加すると利用できます。");
-        return;
+        questions = questionsShodan;
+        courseName = "初段";
+      } else {
+        questions = button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
+        courseName = button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
       }
-      questions = button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
-      courseName = button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
       start("normal");
     }));
     document.querySelector("#normal-mode").addEventListener("click", () => start("normal"));
