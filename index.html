@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>躰道 一問一答</title>
+  <style>
+    :root {
+      --ink: #17252b;
+      --muted: #66767a;
+      --paper: #f7f8f3;
+      --card: #ffffff;
+      --line: #dce5e0;
+      --accent: #0d766f;
+      --accent-dark: #095a55;
+      --accent-soft: #e3f1ed;
+      --wrong: #b84c4c;
+      --wrong-soft: #fff0ed;
+      --shadow: 0 18px 50px rgba(27, 56, 57, .10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.7;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 8px;
+      background: linear-gradient(90deg, #0d766f 0 35%, #d6a34c 35% 65%, #b84c4c 65%);
+      z-index: 2;
+    }
+    .shell { width: min(100% - 32px, 850px); margin: 0 auto; padding: 58px 0 70px; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 3px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.25; letter-spacing: .03em; }
+    .subtitle { margin: 7px 0 0; color: var(--muted); font-size: .92rem; }
+    .status { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .panel, .question-card { border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+    .panel { padding: 30px; }
+    .mode-switch { display: flex; gap: 8px; margin-bottom: 26px; padding: 5px; border-radius: 10px; background: #edf2ef; }
+    .mode-switch button { flex: 1; border: 0; border-radius: 7px; padding: 10px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+    .mode-switch button.active { background: #fff; color: var(--accent-dark); box-shadow: 0 2px 7px rgba(23, 37, 43, .08); }
+    .question-card { padding: clamp(20px, 5vw, 36px); box-shadow: none; }
+    .question-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .question-number { color: var(--accent); font-weight: 800; letter-spacing: .06em; }
+    .progress { height: 5px; flex: 1; max-width: 250px; margin-left: 22px; overflow: hidden; border-radius: 5px; background: #e8eeeb; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s ease; }
+    .prompt { margin: 0 0 25px; font-size: 1.1rem; font-weight: 700; line-height: 1.9; }
+    .answer-row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; margin: 13px 0; }
+    .answer-label { min-width: 54px; color: var(--muted); font-weight: 700; }
+    .answer-label.long { min-width: 100px; }
+    input, textarea { width: 100%; border: 1px solid #cbd8d2; border-radius: 8px; padding: 12px 14px; color: var(--ink); background: #fbfdfb; font: inherit; font-size: 1rem; transition: border-color .15s, box-shadow .15s; }
+    textarea { min-height: 115px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; }
+    button.primary, button.secondary { border-radius: 8px; padding: 11px 19px; font: inherit; font-weight: 700; cursor: pointer; }
+    button.primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-dark); }
+    button.secondary { border: 1px solid var(--line); background: #fff; color: var(--accent-dark); }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    .feedback { margin-top: 25px; border-radius: 10px; padding: 18px; }
+    .feedback.correct { background: var(--accent-soft); color: var(--accent-dark); }
+    .feedback.wrong { background: var(--wrong-soft); color: #873b3b; }
+    .feedback h3 { margin: 0 0 10px; font-size: 1.3rem; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .comparison div { border-top: 1px solid rgba(135, 59, 59, .2); padding-top: 8px; }
+    .comparison strong { display: block; margin-bottom: 3px; font-size: .8rem; }
+    .comparison p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .result { text-align: center; }
+    .result h2 { margin: 0; font-size: 1.7rem; }
+    .score { margin: 15px 0 28px; color: var(--accent); font-size: 3.5rem; font-weight: 800; line-height: 1; }
+    .score small { color: var(--muted); font-size: 1rem; font-weight: 400; }
+    .mistakes { margin: 0 0 24px; padding: 0; text-align: left; list-style: none; }
+    .mistakes li { border-top: 1px solid var(--line); padding: 12px 0; }
+    .mistakes li strong { display: block; color: var(--wrong); }
+    .empty { color: var(--accent-dark); font-weight: 700; }
+    .hidden { display: none !important; }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 850px); padding-top: 43px; }
+      header { display: block; }
+      .status { display: inline-block; margin-top: 15px; }
+      .panel { padding: 18px 12px; }
+      .question-card { padding: 20px 15px; }
+      .answer-row { grid-template-columns: 1fr; gap: 4px; }
+      .answer-label, .answer-label.long { min-width: 0; }
+      .comparison { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">TAIDO / MEMORY TRAINING</p>
+        <h1>躰道 一問一答</h1>
+        <p class="subtitle">答えを思い出し、正確に書いて身につける。</p>
+      </div>
+      <div id="status" class="status">通常モード</div>
+    </header>
+
+    <section id="quiz-panel" class="panel">
+      <nav class="mode-switch" aria-label="出題モード">
+        <button id="normal-mode" class="active" type="button">通常モード</button>
+        <button id="review-mode" type="button">復習モード</button>
+      </nav>
+      <div id="quiz-view"></div>
+    </section>
+    <section id="result-panel" class="panel result hidden"></section>
+  </main>
+
+  <script>
+    const questions = [
+      { prompt: "武道の公理を説明するには、武道の構成になくてはならない三つの要素が必要である。その要素とはなにか。", answers: ["体気", "動功", "制御"] },
+      { prompt: "躰道の実技は、体を操作する五つの基本的な運動からできている。それらから生まれる基本的な五つの実技とは何か", answers: ["旋技", "運技", "変技", "捻技", "転技"] },
+      { prompt: "躰道五条訓の心・態・気・行・技の各条項はそれぞれ何を訓しているか簡単に説明せよ。", labels: ["心は、", "態は、", "気は、", "行は、", "技は、"], answers: ["惑わされてはならない。", "侮られてはならない。", "恐れ戦いてはならない。", "誤り行ってはならない。", "制されてはならない。"] },
+      { prompt: "躰道の実技を外面的な動きの面から規定すると、一口にどのように言いあらわすか。", long: true, answers: ["体軸の変化によって、攻防を展開する武道である。"] },
+      { prompt: "武道の攻防時あるいは対他時における行動則は、三つの状態によって決められる。どんな状態をさしているか。", answers: ["対の先をいく状態", "後の先をいく状態", "先の先をいく状態"] },
+      { prompt: "躰道が学問的な体系を考え、構成されている理由はどこにあるか簡単に答えよ。", long: true, answers: ["諸学科との共通の思想の場を求めるためである。"] },
+      { prompt: "動功五戒のなかに、運技を行う場合の＜三節一体＞という言葉がある。どんなことを注意しているか。", long: true, answers: ["手関節、肘関節、膝関節を前胸部に集めて完全な防御をせよとの注意である。"] },
+      { prompt: "武道でいわれる体気、動功、制御とはどんなことか、各語の意味を簡単に説明せよ。", labels: ["体気とは、", "動功とは、", "制とは、"], answers: ["実技に気力を加えるための呼吸の方法。", "実技を発動するための原動となる動き。", "実技の展開ができないようにする方法。"] },
+      { prompt: "実技展開に必要な位置や間合をきめ、速度を加えるために運足がある。運足法の名称を鍛練の順序で書け。", answers: ["送足", "引足", "加足", "減足", "交足", "点足", "追足", "退足"] },
+      { prompt: "躰道で実技の効果を求める訓練上の方法と、社会で行為を実践する場合のてだてを順序にしたがって書け。", long: true, answers: ["訓練では、運足・操体・制法・極技・原態の順序で、行為では、思考・判断・方法・結果・反省の順序で行う。"] }
+    ];
+
+    const state = { mode: "normal", queue: questions.map((_, index) => index), position: 0, results: [] };
+    const quizView = document.querySelector("#quiz-view");
+    const resultPanel = document.querySelector("#result-panel");
+    const status = document.querySelector("#status");
+
+    function clean(value) {
+      return value.replace(/^[\s　]+|[\s　]+$/g, "");
+    }
+
+    function renderQuestion() {
+      resultPanel.classList.add("hidden");
+      const questionIndex = state.queue[state.position];
+      const question = questions[questionIndex];
+      const inputs = question.answers.map((answer, index) => {
+        const label = question.labels ? question.labels[index] : (question.long ? "回答" : `(${index + 1})`);
+        return `<div class="answer-row"><label class="answer-label${question.long ? " long" : ""}" for="answer-${index}">${label}</label><input id="answer-${index}" type="text" autocomplete="off" spellcheck="false" aria-label="${label}の回答"></div>`;
+      }).join("");
+      quizView.innerHTML = `<article class="question-card"><div class="question-top"><span class="question-number">問${questionIndex + 1} / ${questions.length}</span><div class="progress" aria-label="進捗"><span style="width:${((state.position + 1) / state.queue.length) * 100}%"></span></div></div><p class="prompt">${question.prompt}</p><div class="answers">${inputs}</div><div id="feedback"></div><div class="actions"><button id="submit" class="primary" type="button">回答を送信</button></div></article>`;
+      document.querySelector("#submit").addEventListener("click", submitAnswer);
+      document.querySelector("#answer-0").focus();
+    }
+
+    function submitAnswer() {
+      const questionIndex = state.queue[state.position];
+      const question = questions[questionIndex];
+      const values = question.answers.map((_, index) => clean(document.querySelector(`#answer-${index}`).value));
+      const correct = values.every((value, index) => value === question.answers[index]);
+      state.results.push({ questionIndex, correct, values });
+      const feedback = document.querySelector("#feedback");
+      const submit = document.querySelector("#submit");
+      feedback.className = `feedback ${correct ? "correct" : "wrong"}`;
+      feedback.innerHTML = correct ? "<h3>⭕️ 正解</h3><p>完全一致です。</p>" : `<h3>✕ 不正解</h3><div class="comparison">${values.map((value, index) => `<div><strong>あなたの回答（${index + 1}）</strong><p>${escapeHtml(value) || "（未入力）"}</p></div><div><strong>模範解答（${index + 1}）</strong><p>${escapeHtml(question.answers[index])}</p></div>`).join("")}</div>`;
+      document.querySelectorAll("input").forEach(input => input.disabled = true);
+      submit.textContent = state.position + 1 === state.queue.length ? "結果を見る" : "次の問題へ";
+      submit.onclick = advance;
+    }
+
+    function escapeHtml(value) { return value.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[character])); }
+
+    function advance() { state.position += 1; state.position >= state.queue.length ? renderResults() : renderQuestion(); }
+
+    function renderResults() {
+      quizView.innerHTML = "";
+      const wrong = state.results.filter(result => !result.correct);
+      const rate = Math.round((state.results.filter(result => result.correct).length / state.results.length) * 100);
+      const list = wrong.length ? `<ul class="mistakes">${wrong.map(result => `<li><strong>問${result.questionIndex + 1}</strong>${questions[result.questionIndex].prompt}</li>`).join("")}</ul>` : "<p class=\"empty\">全問正解です。すばらしい記憶です。</p>";
+      resultPanel.innerHTML = `<h2>学習結果</h2><div class="score">${rate}<small>% 正答率</small></div><p>正解 ${state.results.filter(result => result.correct).length} / ${state.results.length} 問</p>${wrong.length ? "<h3>間違えた問題</h3>" : ""}${list}<div class="actions"><button id="restart" class="secondary" type="button">最初から解く</button>${wrong.length ? "<button id=\"review-wrong\" class=\"primary\" type=\"button\">間違えた問題だけをもう一度解く</button>" : ""}</div>`;
+      resultPanel.classList.remove("hidden");
+      document.querySelector("#restart").addEventListener("click", () => start("normal"));
+      if (wrong.length) document.querySelector("#review-wrong").addEventListener("click", () => start("review", wrong.map(result => result.questionIndex)));
+    }
+
+    function start(mode, queue = questions.map((_, index) => index)) {
+      state.mode = mode; state.queue = queue; state.position = 0; state.results = [];
+      document.querySelector("#normal-mode").classList.toggle("active", mode === "normal");
+      document.querySelector("#review-mode").classList.toggle("active", mode === "review");
+      status.textContent = mode === "review" ? `復習モード（${queue.length}問）` : "通常モード";
+      renderQuestion();
+    }
+
+    document.querySelector("#normal-mode").addEventListener("click", () => start("normal"));
+    document.querySelector("#review-mode").addEventListener("click", () => {
+      const wrong = state.results.filter(result => !result.correct).map(result => result.questionIndex);
+      if (wrong.length) start("review", wrong); else alert("復習する間違いがまだありません。まず通常モードに挑戦してください。");
+    });
+    start("normal");
+  </script>
+</body>
+</html>
