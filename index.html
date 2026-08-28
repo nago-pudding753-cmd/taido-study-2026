@@ -122,6 +122,8 @@
       <div class="course-grid">
         <button class="course-button" type="button" data-course="56"><strong>5・6級</strong><span>基礎問題 10問</span></button>
         <button class="course-button" type="button" data-course="34"><strong>3・4級</strong><span>応用問題 10問</span></button>
+        <button class="course-button" type="button" data-course="12"><strong>1・2級</strong><span>上級問題 10問</span></button>
+        <button class="course-button" type="button" data-course="shodan"><strong>初段</strong><span>問題準備中</span></button>
       </div>
     </section>
 
@@ -160,6 +162,19 @@
       { prompt: "基本技を鍛錬する場合に、＜左左上目頭体技気＞という基本の注意点があるが、それぞれ何との関連を注意しているか。", answers: ["左手と右手", "左足と右足", "上体と下体", "目と体角度", "頭と体角度", "体と技", "技と気合", "気合と心"] },
       { prompt: "躰道の法形は＜体の法形＞、＜陰の法形＞、＜制の法形＞、＜玄の法形＞、＜命の法形＞の五種に大別できるが、全法形を種別ごとにかけ。", long: true, answers: ["＜体の法形＞＝旋体の法形、運体の法形、変体の法形、捻体の法形、転体の法形　＜陰の法形＞＝旋陰の法形、運陰の法形、変陰の法形、捻陰の法形、転陰の法形　＜制の法形＞＝天制の法形、地制の法形、仁制の法形　＜玄の法形＞＝陽玄の法形、陰玄の法形　＜命の法形＞＝勢命の法形、活命の法形、延命の法形"] },
       { prompt: "生物体をエネルギーという立場から見た、オストヴァルト博士の学説によると、(1)生物体は生命を保持するために、不断のエネルギー活動をする。(2)生物体は定常的な形態を保持するために、エネルギーの変転をしているとしている。躰道の＜動功＞と＜制御＞を原理化する場合に、生物体のエネルギーの＜活動＞と＜変転＞を以下に定義づけるか。", labels: ["動功は、", "制御は、"], answers: ["躰道における実技の展開、即ち動功は経絡エネルギーの内的な活動である。", "躰道における人間の行動、即ち制御は経絡エネルギーの外的な変転である。"] }
+    ];
+
+    const questions12 = [
+      { prompt: "武道の動態と静態をととのえる場合の＜七静八動九極＞のほうとは何か、簡単に説明しなさい。", long: true, answers: ["静の状態では三、動の状態では二、極めの状態では一のゆとりをもって動作を行なうべきだという意味。"] },
+      { prompt: "動功五戒のなかに、捻技を行う場合の＜股間触発＞という言葉がある。どんなことを戒めているか。", long: true, answers: ["捻技を行なうときは、相手に接近して股に触れあったところを見はからって実技を行なえとの戒しめ。"] },
+      { prompt: "躰道で防ぐべき＜五つの隙＞とは何か項目を書きだせ。", answers: ["心の隙", "気の隙", "技の隙", "態の隙", "行の隙"] },
+      { prompt: "躰道で乗ずべき＜八つの虚＞とは何か項目を書きだせ。", answers: ["動前の虚", "動後の虚", "空技の虚", "放心の虚", "崩体の虚", "気息の虚", "疑惑の虚", "恐懼の虚"] },
+      { prompt: "運足八法を用いて位置移動をする場合に最も注意しなければならない＜三つの嫌＞とはなにか。", answers: ["飛び足", "摺り足", "浮き足"] },
+      { prompt: "体気＜呼吸の原理＞のなかの黄金系列の経穴を上位から順に書け。", answers: ["玄関", "玉柱", "重楼", "膻中", "霊台", "土釜", "気海", "丹田", "関元"] },
+      { prompt: "体気＜呼吸の原理＞の中の＜体気九法＞をあげなさい。", answers: ["無気有体", "有気無体", "体気下丹", "体気中丹", "体気上丹", "膻気丹運", "丹気膻運", "球気集包", "球気背抜"] },
+      { prompt: "捻技の動功に必要な内弦を何というか。", long: true, answers: ["腰内弦"] },
+      { prompt: "スポーツでは脚の可動能力を増進するモーガン、トムソン両氏のトレーニング方式によるが、躰道ではいかなる方式で行われるか。", long: true, answers: ["骨格筋の経穴を起点に可動性を増進する。"] },
+      { prompt: "躰道とスポーツトレーニングにおける酸素の運搬能力、運動の負荷能力、集中力の養成、スタミナの養成法の相違点はどこにあるか。", long: true, answers: ["スポーツでは個々別々に実施されているが、躰道では四者一体にしかも経穴を起点として行われる。"] }
     ];
 
     let questions = questions56;
@@ -235,8 +250,12 @@
     }
 
     document.querySelectorAll("[data-course]").forEach(button => button.addEventListener("click", () => {
-      questions = button.dataset.course === "34" ? questions34 : questions56;
-      courseName = button.dataset.course === "34" ? "3・4級" : "5・6級";
+      if (button.dataset.course === "shodan") {
+        alert("初段の問題データを追加すると利用できます。");
+        return;
+      }
+      questions = button.dataset.course === "34" ? questions34 : button.dataset.course === "12" ? questions12 : questions56;
+      courseName = button.dataset.course === "34" ? "3・4級" : button.dataset.course === "12" ? "1・2級" : "5・6級";
       start("normal");
     }));
     document.querySelector("#normal-mode").addEventListener("click", () => start("normal"));
